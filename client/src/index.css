@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.auth-toast {
+  animation: auth-toast-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.password-reset-step-enter {
+  animation: password-reset-step-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes auth-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes password-reset-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.animate-reveal {
+  animation: reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-reveal-delayed {
+  animation: reveal 800ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.page-products-enter {
+  animation: page-products-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.order-card-enter {
+  animation: order-card-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wishlist-card-enter {
+  animation: wishlist-card-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.product-gallery-enter {
+  animation: product-gallery-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.product-info-enter {
+  animation: product-info-enter 650ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  @keyframes page-products-enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    @keyframes order-card-enter {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      @keyframes wishlist-card-enter {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.98);
+        }
+
+        @keyframes product-gallery-enter {
+          from {
+            opacity: 0;
+            transform: translateX(-24px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes product-info-enter {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal,
+  .animate-reveal-delayed,
+  .animate-float {
+    animation: none;
+  }
+
+  .page-products-enter {
+    animation: none;
+  }
+
+  .order-card-enter {
+    animation: none;
+  }
+
+  .wishlist-card-enter {
+    animation: none;
+  }
+
+  .product-gallery-enter,
+  .product-info-enter {
+    animation: none;
+  }
+
+  .bazaar-toast {
+    animation: none !important;
+  }
+
+  .auth-toast {
+    animation: none;
+  }
+
+  .password-reset-step-enter {
+    animation: none;
+  }
+
+  .bazaar-toast .animate-spin {
+    animation: none;
+  }
+}
+
+.bazaar-toast {
+  width: min(420px, calc(100vw - 24px)) !important;
+  min-height: 72px !important;
+  align-items: center !important;
+  gap: 12px !important;
+  border: 1px solid rgb(226 232 240) !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  padding: 14px 42px 14px 15px !important;
+  color: rgb(15 23 42) !important;
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.16),
+    0 5px 16px rgba(15, 23, 42, 0.08) !important;
+  backdrop-filter: blur(18px);
+  animation-duration: 320ms !important;
+}
+
+.bazaar-toast[data-type='success'] {
+  border-color: rgb(167 243 208) !important;
+  background: rgba(240, 253, 250, 0.97) !important;
+}
+
+.bazaar-toast[data-type='error'] {
+  border-color: rgb(254 202 202) !important;
+  background: rgba(254, 242, 242, 0.97) !important;
+}
+
+.bazaar-toast[data-type='warning'] {
+  border-color: rgb(253 230 138) !important;
+  background: rgba(255, 251, 235, 0.97) !important;
+}
+
+.bazaar-toast[data-type='info'],
+.bazaar-toast[data-type='loading'] {
+  border-color: rgb(191 219 254) !important;
+  background: rgba(239, 246, 255, 0.97) !important;
+}
+
+.bazaar-toast-icon {
+  display: grid !important;
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 auto !important;
+  place-items: center !important;
+  border-radius: 12px !important;
+  background: rgb(241 245 249) !important;
+  color: rgb(71 85 105) !important;
+}
+
+.bazaar-toast[data-type='success'] .bazaar-toast-icon {
+  background: rgb(209 250 229) !important;
+  color: rgb(4 120 87) !important;
+}
+
+.bazaar-toast[data-type='error'] .bazaar-toast-icon {
+  background: rgb(254 226 226) !important;
+  color: rgb(220 38 38) !important;
+}
+
+.bazaar-toast[data-type='warning'] .bazaar-toast-icon {
+  background: rgb(254 243 199) !important;
+  color: rgb(180 83 9) !important;
+}
+
+.bazaar-toast[data-type='info'] .bazaar-toast-icon,
+.bazaar-toast[data-type='loading'] .bazaar-toast-icon {
+  background: rgb(219 234 254) !important;
+  color: rgb(37 99 235) !important;
+}
+
+.bazaar-toast-title {
+  color: rgb(15 23 42) !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+}
+
+.bazaar-toast-description {
+  margin-top: 3px !important;
+  color: rgb(71 85 105) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.bazaar-toast-close {
+  top: 12px !important;
+  right: 12px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: rgba(15, 23, 42, 0.06) !important;
+  color: rgb(71 85 105) !important;
+  opacity: 1 !important;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.bazaar-toast-close:hover {
+  background: rgba(15, 23, 42, 0.12) !important;
+  color: rgb(15 23 42) !important;
+  transform: scale(1.06);
+}
+
+@media (max-width: 640px) {
+  .bazaar-toast {
+    width: calc(100vw - 24px) !important;
+    border-radius: 16px !important;
+  }
+}

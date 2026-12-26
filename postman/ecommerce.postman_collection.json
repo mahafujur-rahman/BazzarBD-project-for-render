@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Ecommerce API - Safe Smoke Checks",
+    "description": "Secret-free local smoke checks. Use only against a test environment with synthetic data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/health" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('healthy response', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().data.status).to.eql('ok'); });"] } }]
+    },
+    {
+      "name": "List active catalog",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/products" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('catalog responds successfully', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().success).to.eql(true); });"] } }]
+    },
+    {
+      "name": "Product detail by synthetic slug",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/products/{{productSlug}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('synthetic product is public', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().success).to.eql(true); });"] } }]
+    },
+    {
+      "name": "Reject invalid guest checkout quote",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"items\": [],\n  \"address\": {}\n}" }, "url": "{{baseUrl}}/checkout/quote" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('invalid quote fails validation', () => { pm.response.to.have.status(422); pm.expect(pm.response.json().success).to.eql(false); });"] } }]
+    },
+    {
+      "name": "Admin API denies guest",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/admin/dashboard" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('guest cannot read admin data', () => { pm.response.to.have.status(401); });"] } }]
+    },
+    {
+      "name": "Catalog rejects operator-shaped search query",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/products?q%5B%24ne%5D=synthetic" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('operator-shaped query is rejected', () => { pm.response.to.have.status(422); });"] } }]
+    }
+  ],
+  "variable": []
+}

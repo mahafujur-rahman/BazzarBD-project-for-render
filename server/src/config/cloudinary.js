@@ -1,0 +1,24 @@
+import { v2 as cloudinary } from 'cloudinary'
+import { env } from './env.js'
+
+cloudinary.config({
+  cloud_name: env.cloudinary.cloudName,
+  api_key: env.cloudinary.apiKey,
+  api_secret: env.cloudinary.apiSecret,
+  secure: true,
+})
+
+export const PRODUCT_IMAGE_FOLDER = 'ecommerce/products'
+
+export function isCloudinaryConfigured() {
+  const { cloudName, apiKey, apiSecret } = env.cloudinary
+  return Boolean(cloudName && apiKey && apiSecret)
+}
+
+export function assertCloudinaryConfigured() {
+  if (!isCloudinaryConfigured()) {
+    throw new Error('Cloudinary credentials are not configured')
+  }
+}
+
+export default cloudinary
